@@ -62,7 +62,7 @@ public class ReportService
     public IReadOnlyList<Rental> GetOverdueRentals()
     {
         return _rentalService.GetActiveRentals()
-            .Where(r => DateTime.Now > r.DueDate)
+            .Where(r => DateTime.Today > r.DueDate.Date)
             .ToList()
             .AsReadOnly();
     }

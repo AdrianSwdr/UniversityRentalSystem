@@ -27,10 +27,10 @@ public class Rental
         ArgumentNullException.ThrowIfNull(equipment);
         ArgumentNullException.ThrowIfNull(user);
 
-        if (dueDate <= rentalDate)
+        if (dueDate.Date <= rentalDate.Date)
         {
             throw new ArgumentException(
-                "Due date must be later than rental date.");
+            "Due date must be later than rental date.");
         }
 
         Id = Guid.NewGuid();

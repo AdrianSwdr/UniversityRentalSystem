@@ -13,9 +13,23 @@ public abstract class User
 
     protected User(string firstName, string lastName, UserType type)
     {
+        if (string.IsNullOrWhiteSpace(firstName))
+        {
+            throw new ArgumentException(
+                "First name cannot be empty.",
+                nameof(firstName));
+        }
+
+        if (string.IsNullOrWhiteSpace(lastName))
+        {
+            throw new ArgumentException(
+                "Last name cannot be empty.",
+                nameof(lastName));
+        }
+
         Id = Guid.NewGuid();
-        FirstName = firstName;
-        LastName = lastName;
+        FirstName = firstName.Trim();
+        LastName = lastName.Trim();
         Type = type;
     }
 }

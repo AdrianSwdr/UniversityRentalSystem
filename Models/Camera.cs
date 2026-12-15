@@ -8,6 +8,13 @@ public class Camera : Equipment
     public Camera(string name, int megapixels, bool hasInterchangeableLens)
         : base(name)
     {
+        if (megapixels <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(megapixels),
+                "Megapixels must be greater than zero.");
+        }
+
         Megapixels = megapixels;
         HasInterchangeableLens = hasInterchangeableLens;
     }

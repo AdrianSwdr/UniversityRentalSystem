@@ -90,7 +90,11 @@ public class RentalService
         {
             throw new InvalidOperationException("Rental not found.");
         }
-
+        if (returnDate < rental.RentalDate)
+        {
+            throw new ArgumentException(
+            "Return date cannot be earlier than rental date.");
+        }
         int overdueDays = Math.Max(
             0,
             (returnDate.Date - rental.DueDate.Date).Days);
